@@ -122,8 +122,6 @@ function GraficoHistorial({ puntos }: { puntos: PuntoHistorial[] }) {
 }
 
 export default function Home() {
-  const [ofertasReales, setOfertasReales] = useState<ProductoAuditado[]>([]);
-  const [alertasTrampa, setAlertasTrampa] = useState<ProductoAuditado[]>([]);
   const [ofertasGlobalesCenso, setOfertasGlobalesCenso] = useState<ProductoAuditado[]>([]);
   const [trampasGlobalesCenso, setTrampasGlobalesCenso] = useState<ProductoAuditado[]>([]);
   const [resumenDiario, setResumenDiario] = useState<ResumenAuditoriaDiaria | null>(null);
@@ -156,7 +154,7 @@ export default function Home() {
   // Carga el universo completo por categoría (para que los gráficos siempre muestren todas las cadenas)
   useEffect(() => {
     let active = true;
-    async function loadCensoGraficos() {
+    async function loadDataPorCategoria() {
       try {
         const filtrosSinSuper = { supermercado: "", categoria: filtroCategoria };
         const [realesAll, trampasAll] = await Promise.all([
@@ -166,26 +164,6 @@ export default function Home() {
         if (!active) return;
         setOfertasGlobalesCenso(realesAll);
         setTrampasGlobalesCenso(trampasAll);
-      } catch {
-        // Silencioso: el error principal ya lo maneja loadInitialData
-      }
-    }
-    loadCensoGraficos();
-    return () => {
-      active = false;
-    };
-  }, [filtroCategoria]);
-
-  // Carga las fichas filtradas por supermercado y categoría
-  useEffect(() => {
-    let active = true;
-    async function loadInitialData() {
-      try {
-        const filtros = { supermercado: filtroSupermercado, categoria: filtroCategoria };
-        const [reales, trampas] = await Promise.all([getOfertasReales(filtros), getAlertasTrampa(filtros)]);
-        if (!active) return;
-        setOfertasReales(reales);
-        setAlertasTrampa(trampas);
         setIsOffline(false);
         setInitialError(null);
       } catch {
@@ -197,9 +175,23 @@ export default function Home() {
       }
     }
 
-    loadInitialData();
+    loadDataPorCategoria();
     return () => { active = false; };
-  }, [filtroSupermercado, filtroCategoria]);
+  }, [filtroCategoria]);
+
+  const ofertasReales = useMemo(() => {
+    if (!filtroSupermercado) return ofertasGlobalesCenso;
+    return ofertasGlobalesCenso.filter(
+      (p) => p.supermercado?.toLowerCase() === filtroSupermercado.toLowerCase()
+    );
+  }, [ofertasGlobalesCenso, filtroSupermercado]);
+
+  const alertasTrampa = useMemo(() => {
+    if (!filtroSupermercado) return trampasGlobalesCenso;
+    return trampasGlobalesCenso.filter(
+      (p) => p.supermercado?.toLowerCase() === filtroSupermercado.toLowerCase()
+    );
+  }, [trampasGlobalesCenso, filtroSupermercado]);
 
   const ofertasOrdenadas = useMemo(() => {
     return [...ofertasReales].sort((a, b) => {

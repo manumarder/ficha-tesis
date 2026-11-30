@@ -11,25 +11,24 @@ interface GraficosProps {
 }
 
 const COLORES_CADENA: Record<string, { fill: string; badge: string; text: string }> = {
-  Carrefour: { fill: "#0284c7", badge: "bg-sky-50 border-sky-200", text: "text-sky-700" },
-  Día: { fill: "#059669", badge: "bg-emerald-50 border-emerald-200", text: "text-emerald-700" },
-  Dia: { fill: "#059669", badge: "bg-emerald-50 border-emerald-200", text: "text-emerald-700" },
-  "Depot Express": { fill: "#38bdf8", badge: "bg-cyan-50 border-cyan-200", text: "text-cyan-700" },
-  Depot: { fill: "#38bdf8", badge: "bg-cyan-50 border-cyan-200", text: "text-cyan-700" },
-  Delimart: { fill: "#d97706", badge: "bg-amber-50 border-amber-200", text: "text-amber-700" },
-  DeliMart: { fill: "#d97706", badge: "bg-amber-50 border-amber-200", text: "text-amber-700" },
+  Carrefour: { fill: "#047857", badge: "bg-emerald-50 border-emerald-300", text: "text-emerald-800" }, // Verde bosque intenso
+  Día: { fill: "#10b981", badge: "bg-emerald-50 border-emerald-200", text: "text-emerald-700" },       // Verde esmeralda vibrante
+  Dia: { fill: "#10b981", badge: "bg-emerald-50 border-emerald-200", text: "text-emerald-700" },
+  "Depot Express": { fill: "#34d399", badge: "bg-teal-50 border-teal-200", text: "text-teal-700" },   // Verde menta medio
+  Depot: { fill: "#34d399", badge: "bg-teal-50 border-teal-200", text: "text-teal-700" },
+  Delimart: { fill: "#6ee7b7", badge: "bg-emerald-50/70 border-emerald-200", text: "text-emerald-700" }, // Verde agua suave
+  DeliMart: { fill: "#6ee7b7", badge: "bg-emerald-50/70 border-emerald-200", text: "text-emerald-700" },
 };
 
 function getColor(nombre: string) {
   return (
     COLORES_CADENA[nombre] || {
-      fill: "#64748b",
-      badge: "bg-slate-50 border-slate-200",
-      text: "text-slate-700",
+      fill: "#a7f3d0",
+      badge: "bg-emerald-50 border-emerald-200",
+      text: "text-emerald-700",
     }
   );
 }
-
 export function GraficoDonutOfertasReales({
   ofertasRealesGlobales,
   supermercadoSeleccionado,

@@ -1,0 +1,11 @@
+error_type,url,nombre,titulo,id_link_producto,precio_normal,precio_descuento,precio_por_unidad,unidad,descuentos,fecha,supermercado
+no_disponible,https://www.carrefour.com.ar/galletitas-de-avena-y-semilla-bulnez-175-grs-758859/p,Galletitas de avena y semilla Bulnez 175 grs,Carrefour,2788,,,,,,,
+no_disponible,https://www.carrefour.com.ar/vino-tinto-malbec-cosecha-elegido-norton-750-cc-586173/p,Vino tinto Malbec Cosecha Elegido Nortón 750 ml,Carrefour,3166,,,,,,,
+,https://www.carrefour.com.ar/galletitas-dulces-boca-de-dama-terrabusi-170-g-680263/p,Galletitas dulces Boca de Dama Terrabusi 170 g.,,2715,1649,1649,9700,1 K.,Ninguno,2026-11-04,Carrefour
+,https://www.carrefour.com.ar/galletitas-crackers-carrefour-classic-sandwich-110-g/p,Galletitas crackers Carrefour classic sandwich 110 g.,,2828,809,736.19,6692.64,1 K.,Ninguno,2026-11-04,Carrefour
+,https://www.carrefour.com.ar/jabon-liquido-algabo-floral-rain-300-cc/p,Jabón líquido Algabo floral rain 300 cc.,,3351,3379,3379,11263.33,1 L.,Ninguno,2026-11-04,Carrefour
+,https://www.carrefour.com.ar/mermelada-naranja-dulcor-frasco-454-g-705207/p,Mermelada naranja Dulcor frasco 454 g.,,3057,3149,3149,6936.12,1 K.,Ninguno,2026-11-04,Carrefour
+no_disponible,https://www.carrefour.com.ar/vino-tinto-malbec-tierra-del-fuego-750-cc/p,Vino tinto Malbec Tierra de Fuego 750 ml,Vino tinto Malbec Tierra de Fuego 750 ml - Carrefour,3169,,,,,,,
+,https://www.carrefour.com.ar/desinfectante-ayudin-expert-frescura-matinal-aerosol-332-cc/p,Desinfectante Ayudín expert frescura matinal aerosol 332 cc.,,3403,4299,4299,12948.80,1 L.,Ninguno,2026-11-04,Carrefour
+404,https://www.carrefour.com.ar/gaseosa-pomelo-schweppes-zero-225-lts-613051/p,,Carrefour - Las mejores ofertas en supermercados,3068,,,,,,,
+,https://www.carrefour.com.ar/queso-crema-tonadita-cremette-290-g-712288/p,Queso crema Tonadita cremette 290 g.,,2909,3399,3399,11720.69,1 K.,Ninguno,2026-11-04,Carrefour
