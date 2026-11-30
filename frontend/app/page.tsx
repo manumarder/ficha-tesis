@@ -15,6 +15,11 @@ import {
   type PuntoHistorial,
 } from "./services/api";
 
+import {
+  GraficoDonutOfertasReales,
+  GraficoBarrasOfertasTrampa,
+} from "./components/GraficosAuditoria";
+
 function precioFinal(producto: ProductoAuditado): number {
   return producto.precio_final ?? producto.precio_descuento ?? producto.precio_normal;
 }
@@ -119,6 +124,8 @@ function GraficoHistorial({ puntos }: { puntos: PuntoHistorial[] }) {
 export default function Home() {
   const [ofertasReales, setOfertasReales] = useState<ProductoAuditado[]>([]);
   const [alertasTrampa, setAlertasTrampa] = useState<ProductoAuditado[]>([]);
+  const [ofertasGlobalesCenso, setOfertasGlobalesCenso] = useState<ProductoAuditado[]>([]);
+  const [trampasGlobalesCenso, setTrampasGlobalesCenso] = useState<ProductoAuditado[]>([]);
   const [resumenDiario, setResumenDiario] = useState<ResumenAuditoriaDiaria | null>(null);
   const [initialLoading, setInitialLoading] = useState(true);
   const [initialError, setInitialError] = useState<string | null>(null);
@@ -146,6 +153,30 @@ export default function Home() {
       .catch(() => setResumenDiario(null));
   }, []);
 
+  // Carga el universo completo por categoría (para que los gráficos siempre muestren todas las cadenas)
+  useEffect(() => {
+    let active = true;
+    async function loadCensoGraficos() {
+      try {
+        const filtrosSinSuper = { supermercado: "", categoria: filtroCategoria };
+        const [realesAll, trampasAll] = await Promise.all([
+          getOfertasReales(filtrosSinSuper),
+          getAlertasTrampa(filtrosSinSuper),
+        ]);
+        if (!active) return;
+        setOfertasGlobalesCenso(realesAll);
+        setTrampasGlobalesCenso(trampasAll);
+      } catch {
+        // Silencioso: el error principal ya lo maneja loadInitialData
+      }
+    }
+    loadCensoGraficos();
+    return () => {
+      active = false;
+    };
+  }, [filtroCategoria]);
+
+  // Carga las fichas filtradas por supermercado y categoría
   useEffect(() => {
     let active = true;
     async function loadInitialData() {
@@ -783,6 +814,12 @@ export default function Home() {
             </div>
           </div>
 
+          <GraficoDonutOfertasReales
+            ofertasRealesGlobales={ofertasGlobalesCenso}
+            supermercadoSeleccionado={filtroSupermercado}
+            onSeleccionarSupermercado={setFiltroSupermercado}
+          />
+
           {/* Grilla de Destacados */}
           <div className="grid gap-6 xl:grid-cols-3">
             {ofertasReales.length === 0 ? (
@@ -924,6 +961,12 @@ export default function Home() {
               </button>
             </div>
           </div>
+
+          <GraficoBarrasOfertasTrampa
+            alertasTrampaGlobales={trampasGlobalesCenso}
+            supermercadoSeleccionado={filtroSupermercado}
+            onSeleccionarSupermercado={setFiltroSupermercado}
+          />
 
           <div className="grid gap-6 xl:grid-cols-3">
             {alertasTrampa.length === 0 ? (
